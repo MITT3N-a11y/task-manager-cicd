@@ -1,0 +1,13 @@
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\dto\ApiError.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\dto\CreateTaskRequest.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\dto\UpdateTaskPriorityRequest.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\dto\UpdateTaskStatusRequest.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\exception\TaskNotFoundException.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\model\Task.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\model\TaskPriority.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\model\TaskStatus.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\service\TaskService.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\TaskManagerApplication.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\web\ApiExceptionHandler.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\web\JsonUtf8ResponseAdvice.java
+B:\5ctv\иппрпо\4\task-manager-cicd\src\main\java\by\edu\example\taskmanager\web\TaskController.java

@@ -1,0 +1,13 @@
+by\edu\example\taskmanager\dto\ApiError.class
+by\edu\example\taskmanager\dto\UpdateTaskPriorityRequest.class
+by\edu\example\taskmanager\web\TaskController.class
+by\edu\example\taskmanager\exception\TaskNotFoundException.class
+by\edu\example\taskmanager\web\JsonUtf8ResponseAdvice.class
+by\edu\example\taskmanager\web\ApiExceptionHandler.class
+by\edu\example\taskmanager\model\Task.class
+by\edu\example\taskmanager\model\TaskPriority.class
+by\edu\example\taskmanager\model\TaskStatus.class
+by\edu\example\taskmanager\TaskManagerApplication.class
+by\edu\example\taskmanager\dto\CreateTaskRequest.class
+by\edu\example\taskmanager\dto\UpdateTaskStatusRequest.class
+by\edu\example\taskmanager\service\TaskService.class

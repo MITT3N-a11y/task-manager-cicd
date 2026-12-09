@@ -1,0 +1,72 @@
+name: CI
+
+# Вариант 4 (GitHub Actions): проверка минимального покрытия кода JaCoCo.
+# Quality gate реализован в Maven (jacoco:check в pom.xml), а не сообщением в логе.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      min_coverage:
+        description: 'Минимальное покрытие строк (0.60 = 60%). Для негативного сценария: 0.99'
+        type: string
+        default: '0.60'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      MIN_COVERAGE: ${{ inputs.min_coverage || '0.60' }}
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Toolchain
+        run: |
+          java -version
+          mvn -version
+          git --version
+
+      - name: Build and verify (JaCoCo quality gate)
+        # В PowerShell параметр -D...=... с точкой обязательно в кавычках
+        run: mvn -B -ntp clean verify "-Djacoco.minimum=$env:MIN_COVERAGE"
+
+      - name: Generate reports
+        run: |
+          mvn -B -ntp surefire-report:report-only
+          mvn -B -ntp jacoco:report
+
+      - name: Upload test and coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+            target/site/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload JAR
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-manager-jar
+          path: target/task-manager-cicd-1.0.0.jar
+          if-no-files-found: error
+          retention-days: 14
